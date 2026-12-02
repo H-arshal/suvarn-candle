@@ -17,15 +17,15 @@ import {
 } from 'lucide-react';
 import { categories, products } from './data/products';
 
-// IMPORTANT: Replace this with your WhatsApp number in international format.
-// Example for India: 919876543210 (country code + number, no +, spaces or dashes).
-const WHATSAPP_NUMBER = '919999999999';
+const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || '';
+const hasWhatsappNumber = /^[1-9]\d{7,14}$/.test(WHATSAPP_NUMBER) && WHATSAPP_NUMBER !== '919999999999';
 const BRAND_NAME = 'SUVARN CANDLES';
 const BRAND_EMAIL = 'hello@suvarncandles.com';
 
 const money = (amount) => `₹${amount.toLocaleString('en-IN')}`;
 
 function whatsappUrl(message) {
+  if (!hasWhatsappNumber) return null;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
@@ -82,9 +82,9 @@ function Header({ favouriteCount }) {
             {links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
           </nav>
           <div className="header-actions">
-            <a className="header-enquire" href={whatsappUrl('Hello! I would love to know more about your candle collection.')} target="_blank" rel="noreferrer">
+            {hasWhatsappNumber && <a className="header-enquire" href={whatsappUrl('Hello! I would love to know more about your candle collection.')} target="_blank" rel="noreferrer">
               <span>Enquire</span><ArrowUpRight size={15} />
-            </a>
+            </a>}
             <a className="favourite-count" href="#collection" aria-label={`${favouriteCount} saved favourites`}>
               <Heart size={17} strokeWidth={1.5} /><span>{favouriteCount}</span>
             </a>
@@ -104,7 +104,7 @@ function Header({ favouriteCount }) {
                 ))}
               </nav>
               <p>Small rituals. Softer spaces.</p>
-              <a className="button button--dark button--full" href={whatsappUrl('Hello! I would love to know more about your candle collection.')} target="_blank" rel="noreferrer" onClick={closeMenu}>Chat with us <ArrowUpRight size={16} /></a>
+                {hasWhatsappNumber && <a className="button button--dark button--full" href={whatsappUrl('Hello! I would love to know more about your candle collection.')} target="_blank" rel="noreferrer" onClick={closeMenu}>Chat with us <ArrowUpRight size={16} /></a>}
             </motion.aside>
           </>
         )}
@@ -225,7 +225,7 @@ function Catalogue({ favourites, onToggleFavourite, onQuickView }) {
         {filteredProducts.length === 0 && (
           <div className="empty-state"><span>✳</span><h3>No little glow found.</h3><p>Try another name or choose a different collection.</p><button className="text-link" onClick={() => { setSearchTerm(''); setActiveCategory('All pieces'); }}>Clear filters <ArrowUpRight size={15} /></button></div>
         )}
-        <div className="catalogue-footnote"><span>* Prices shown are indicative. Please enquire for current availability and custom options.</span><a href={whatsappUrl('Hello! Please share your latest candle catalogue and pricing.')} target="_blank" rel="noreferrer">Ask for the full catalogue <ArrowUpRight size={14} /></a></div>
+        <div className="catalogue-footnote"><span>* Prices shown are indicative. Please enquire for current availability and custom options.</span>{hasWhatsappNumber && <a href={whatsappUrl('Hello! Please share your latest candle catalogue and pricing.')} target="_blank" rel="noreferrer">Ask for the full catalogue <ArrowUpRight size={14} /></a>}</div>
       </div>
     </section>
   );
@@ -246,7 +246,7 @@ function StorySection() {
           <p className="story-copy__lead">We believe the smallest rituals can change the feeling of an entire day.</p>
           <p className="story-copy__body">That first quiet cup of tea. The book you keep coming back to. The soft pause after a long day. Our collection is thoughtfully brought together to make those everyday moments feel a little more special.</p>
           <p className="story-signature">A little light, with love. <span>✳</span></p>
-          <a href={whatsappUrl('Hello! I would love to know more about the story behind your candles.')} target="_blank" rel="noreferrer" className="text-link">Get to know us <ArrowUpRight size={15} /></a>
+          {hasWhatsappNumber && <a href={whatsappUrl('Hello! I would love to know more about the story behind your candles.')} target="_blank" rel="noreferrer" className="text-link">Get to know us <ArrowUpRight size={15} /></a>}
         </Reveal>
       </div>
     </section>
@@ -285,7 +285,7 @@ function EnquirySection() {
           <p className="eyebrow eyebrow--light"><span className="eyebrow__line" /> A LITTLE SOMETHING FOR YOU</p>
           <h2>Found your<br /><em>kind of glow?</em></h2>
           <p>Tell us what caught your eye. We'd love to help you find the right candle, put together a gift or answer any little question.</p>
-          <a className="button button--light" href={whatsappUrl('Hello! I found something I love in your candle catalogue. Could you help me with an enquiry?')} target="_blank" rel="noreferrer">Let's talk on WhatsApp <ArrowUpRight size={16} /></a>
+          {hasWhatsappNumber && <a className="button button--light" href={whatsappUrl('Hello! I found something I love in your candle catalogue. Could you help me with an enquiry?')} target="_blank" rel="noreferrer">Let's talk on WhatsApp <ArrowUpRight size={16} /></a>}
           <span className="enquiry-small-note">A real conversation, just a little more personal.</span>
         </Reveal>
         <div className="enquiry-ornament" aria-hidden="true"><span>✳</span><i /><span>✳</span></div>
@@ -301,7 +301,7 @@ function Footer() {
         <div className="footer-main">
           <div className="footer-brand-block"><BrandMark inverse /><p>For the moments that deserve<br />a little more light.</p></div>
           <div className="footer-column"><span className="footer-label">EXPLORE</span><a href="#collection">The collection</a><a href="#story">Our story</a><a href="#details">The little things</a></div>
-          <div className="footer-column"><span className="footer-label">SAY HELLO</span><a href={whatsappUrl('Hello! I would love to know more about your candles.')} target="_blank" rel="noreferrer">WhatsApp us <ArrowUpRight size={13} /></a><a href={`mailto:${BRAND_EMAIL}`}>{BRAND_EMAIL}</a><span>India · Made with care</span></div>
+          <div className="footer-column"><span className="footer-label">SAY HELLO</span>{hasWhatsappNumber && <a href={whatsappUrl('Hello! I would love to know more about your candles.')} target="_blank" rel="noreferrer">WhatsApp us <ArrowUpRight size={13} /></a>}<a href={`mailto:${BRAND_EMAIL}`}>{BRAND_EMAIL}</a><span>India · Made with care</span></div>
           <div className="footer-note"><span>✳</span><p>May your home<br />always feel like<br /><em>your favourite place.</em></p></div>
         </div>
         <div className="footer-bottom"><span>© {new Date().getFullYear()} {BRAND_NAME}. ALL RIGHTS RESERVED.</span><span>MADE FOR SLOWER MOMENTS.</span><a href="#top">BACK TO TOP ↑</a></div>
@@ -333,7 +333,7 @@ function ProductModal({ product, onClose }) {
               <p className="product-modal__description">{product.description}</p>
               <div className="product-modal__spec"><span>FRAGRANCE / DETAILS</span><strong>{product.notes}</strong></div>
               <div className="product-modal__spec"><span>SIZE / BURN TIME</span><strong>{product.size}</strong></div>
-              <a className="button button--dark button--full" href={whatsappUrl(`Hello! I'm interested in ${product.name} (${money(product.price)}). Please share availability and more details.`)} target="_blank" rel="noreferrer">Enquire about this candle <ArrowUpRight size={16} /></a>
+              {hasWhatsappNumber && <a className="button button--dark button--full" href={whatsappUrl(`Hello! I'm interested in ${product.name} (${money(product.price)}). Please share availability and more details.`)} target="_blank" rel="noreferrer">Enquire about this candle <ArrowUpRight size={16} /></a>}
               <p className="product-modal__footnote"><MessageCircle size={13} /> Opens a WhatsApp chat. No checkout required.</p>
             </div>
           </motion.div>
@@ -392,7 +392,7 @@ export default function App() {
       <Footer />
       <ProductModal product={selectedProduct} onClose={() => setSelectedProduct(null)} />
       <Toast message={toast} />
-      <a className="floating-whatsapp" href={whatsappUrl('Hello! I would love to know more about your candle collection.')} target="_blank" rel="noreferrer" aria-label="Enquire on WhatsApp"><MessageCircle size={20} /><span>Let's chat</span></a>
+      {hasWhatsappNumber && <a className="floating-whatsapp" href={whatsappUrl('Hello! I would love to know more about your candle collection.')} target="_blank" rel="noreferrer" aria-label="Enquire on WhatsApp"><MessageCircle size={20} /><span>Let's chat</span></a>}
     </>
   );
 }

@@ -9,6 +9,8 @@ npm install
 npm run dev
 ```
 
+The local development and preview servers bind to localhost by default; do not use them as public production servers.
+
 Create a production build:
 
 ```bash
@@ -18,9 +20,10 @@ npm run preview
 
 ## First things to customize
 
-1. **Brand name and contact details:** edit `BRAND_NAME`, `BRAND_EMAIL` and `WHATSAPP_NUMBER` near the top of `src/App.jsx`.
-   - Set `WHATSAPP_NUMBER` to your full international number with country code, without `+`, spaces or dashes. Example format for India: `919876543210`.
-   - The current number (`919999999999`) is only a placeholder. Replace it before publishing.
+1. **Brand name and contact details:** edit `BRAND_NAME` and `BRAND_EMAIL` near the top of `src/App.jsx`. Set `VITE_WHATSAPP_NUMBER` in a local `.env` file to your verified WhatsApp number in international format (country code and number, digits only).
+   - Start from `.env.example`; `.env` is ignored by Git.
+   - The production build fails if the number is missing, malformed or still the old placeholder. WhatsApp links remain hidden until a valid number is configured.
+   - This is a public contact detail, not a secret. Verify that the number belongs to your business before setting it.
 2. **Products:** edit `src/data/products.js`. Each product has a name, category, indicative price, size, fragrance/details, description and image URL.
 3. **Images:** replace sample image URLs with your own product photography. For best results use portrait images around 4:5, ideally 1200px wide or larger. The current images are visual placeholders from external image hosts and require an internet connection.
 4. **Brand styling:** edit CSS variables at the top of `src/styles/global.css` to change the palette and typography.
